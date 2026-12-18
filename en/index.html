@@ -21,19 +21,23 @@
 <body>
   <a class="lien-evitement" href="#ch1">Skip to content</a>
 
-  <header class="ouverture">
-    <img src="../assets/img/vendanges.webp" width="885" height="500" alt="Françoise Antech Gazeau at harvest, holding a bunch of Mauzac grapes">
-    <div class="barre">
-      <div class="conteneur">
-        <a class="marque" href="./"><img src="../assets/img/logo-clair.png" width="1000" height="249" alt="Cuvée Françoise"></a>
-        <nav class="langues" aria-label="Language"><a href="../" lang="fr">FR</a> · <a href="./" aria-current="true">EN</a></nav>
-      </div>
+  <header class="barre">
+    <div class="conteneur">
+      <a class="marque" href="./"><img src="../assets/img/logo-sombre.png" width="1000" height="249" alt="Cuvée Françoise"></a>
+      <nav class="langues" aria-label="Language"><a href="../" lang="fr">FR</a> · <a href="./" aria-current="true">EN</a></nav>
     </div>
+  </header>
+
+  <div class="ouverture-photo">
+    <img src="../assets/img/vendanges.webp" width="885" height="500" alt="Françoise Antech Gazeau at harvest, holding a bunch of Mauzac grapes">
     <div class="conteneur ouverture-contenu">
-      <div class="ouverture-texte">
-        <p class="surtitre">AOP Blanquette &amp; Crémant de Limoux</p>
-        <h1>From Limoux,<br>with love!</h1>
-        <p>Of the family’s seven generations of winegrowers, five have been women. Cuvée Françoise is a tribute to that history.</p>
+      <div class="cartouche">
+        <div class="cartouche-corps">
+          <p class="surtitre">AOP Blanquette &amp; Crémant de Limoux</p>
+          <h1>From Limoux,<br>with love!</h1>
+          <p>Of the family’s seven generations of winegrowers, five have been women. Cuvée Françoise is a tribute to that history.</p>
+        </div>
+        <div class="cartouche-bande" aria-hidden="true"></div>
       </div>
       <a class="a-la-une" href="#vedette">
         <img src="../assets/img/cremant-blanc.webp" width="352" height="1219" alt="Bottle of Cuvée Françoise Crémant de Limoux Blanc">
@@ -45,7 +49,7 @@
         </div>
       </a>
     </div>
-  </header>
+  </div>
 
   <nav class="chapitres" aria-label="Chapters">
     <div class="conteneur">
@@ -61,52 +65,68 @@
   <main>
     <section id="ch1" class="chapitre">
       <div class="conteneur duo">
-        <div>
+        <div class="texte">
+          <p class="surtitre">Chapter 01 · Origins</p>
           <p class="annee">1544</p>
           <h2>Limoux, birthplace of the bubbles.</h2>
-          <p class="doux">In 1544, Benedictine monks at the Abbey of Saint-Hilaire, less than a kilometer from Françoise’s vines, created the world’s very first sparkling wine.</p>
-          <p class="doux">Nearly five centuries later, on the foothills of the Pyrenees, that same terroir still produces magical bubbles.</p>
-          <h3>The Mauzac grape</h3>
-          <p class="doux">At the heart of Cuvée Françoise lies Mauzac, an old, local grape variety grown almost exclusively around Limoux since the Middle Ages. It brings aromas of orchard fruit (fresh pear, apple, quince…) and white flowers, a fresh palate and, with age, delicate toasted notes.</p>
+          <p class="chapeau">In 1544, Benedictine monks at the Abbey of Saint-Hilaire, less than a kilometer from Françoise’s vines, created the world’s very first sparkling wine.</p>
+          <p>Nearly five centuries later, on the foothills of the Pyrenees, that same terroir still produces magical bubbles.</p>
+          <div class="encadre">
+            <div>
+              <h3>The Mauzac grape</h3>
+              <p>At the heart of Cuvée Françoise lies Mauzac, an old, local grape variety grown almost exclusively around Limoux since the Middle Ages. It brings aromas of orchard fruit (fresh pear, apple, quince…) and white flowers, a fresh palate and, with age, delicate toasted notes.</p>
+            </div>
+          </div>
         </div>
-        <img src="../assets/img/mauzac.webp" width="900" height="1200" loading="lazy" class="img-haute" alt="A glass of Blanquette de Limoux raised to the light">
+        <img src="../assets/img/mauzac.webp" width="900" height="1200" loading="lazy" alt="A glass of Blanquette de Limoux raised to the light">
       </div>
     </section>
 
-    <section id="ch2" class="chapitre clair">
-      <div class="conteneur duo inverse">
-        <img src="../assets/img/famille.webp" width="1400" height="933" loading="lazy" class="img-moyenne" alt="Françoise Antech Gazeau with her sons Baptiste and Louis in the vineyard">
-        <div>
+    <section id="ch2" class="chapitre famille">
+      <div class="conteneur">
+        <div class="entete-centre">
           <p class="surtitre">Chapter 02 · Since 1860</p>
           <h2>One mother, two sons, one shared passion.</h2>
-          <p>A story begun by the monks of Saint-Hilaire in 1544 and carried forward for seven generations by the Antech Gazeau family.</p>
-          <dl>
-            <div><dt>Learn</dt><dd>Each new generation joins the family project to learn first and foremost: to listen, observe and honor the work of those who came before. Alongside her uncle Roger and her father Georges, Françoise discovered her passion for sparkling wine and sharpened her palate.</dd></div>
-            <div><dt>Moving forward</dt><dd>Since the 2000s, Françoise has gradually brought her own touch, with a focus on quality and bold choices, to give Limoux’s sparkling wines the recognition they deserve. Longer aging and a commitment to sustainable viticulture are good examples of that.</dd></div>
-            <div><dt>Share</dt><dd>Baptiste joined the estate in 2020, followed in 2026 by his brother Louis, to absorb what Françoise and the generations before her had built, while bringing the fresh perspective a changing world calls for.</dd></div>
-          </dl>
+          <p class="chapeau">A story begun by the monks of Saint-Hilaire in 1544 and carried forward for seven generations by the Antech Gazeau family.</p>
+        </div>
+        <img class="famille-photo" src="../assets/img/famille.webp" width="1400" height="933" loading="lazy" alt="Françoise Antech Gazeau with her sons Baptiste and Louis in the vineyard">
+        <div class="etapes">
+          <div class="etape"><span class="num">01</span><h3>Learn</h3><p>Each new generation joins the family project to learn first and foremost: to listen, observe and honor the work of those who came before. Alongside her uncle Roger and her father Georges, Françoise discovered her passion for sparkling wine and sharpened her palate.</p></div>
+          <div class="etape"><span class="num">02</span><h3>Moving forward</h3><p>Since the 2000s, Françoise has gradually brought her own touch, with a focus on quality and bold choices, to give Limoux’s sparkling wines the recognition they deserve. Longer aging and a commitment to sustainable viticulture are good examples of that.</p></div>
+          <div class="etape"><span class="num">03</span><h3>Share</h3><p>Baptiste joined the estate in 2020, followed in 2026 by his brother Louis, to absorb what Françoise and the generations before her had built, while bringing the fresh perspective a changing world calls for.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="ch3" class="chapitre">
+    <section id="ch3" class="chapitre portrait">
       <div class="conteneur duo">
-        <img src="../assets/img/francoise.webp" width="900" height="1355" loading="lazy" class="img-portrait" alt="Portrait of Françoise Antech Gazeau with her bottles">
-        <div>
+        <img src="../assets/img/francoise.webp" width="900" height="1355" loading="lazy" alt="Portrait of Françoise Antech Gazeau with her bottles">
+        <div class="texte">
           <p class="surtitre">Chapter 03 · From Paris to Limoux</p>
           <h2>A woman who does things her own way.</h2>
-          <p class="doux">Françoise Antech Gazeau grew up in a family of winegrowers established in Limoux since 1860. She studied and built her career in Paris, spending nearly ten years at L’Oréal promoting French savoir-faire around the world.</p>
-          <p class="doux">But the pull of the family estate never really faded. In 1995, she returned to Limoux to join her father, Georges, and her uncle, Roger: a return, quite literally, to her vines.</p>
-          <blockquote>“Both feet firmly planted in our land, head in the stars.”<cite>Françoise Antech Gazeau</cite></blockquote>
+          <p class="chapeau">Françoise Antech Gazeau grew up in a family of winegrowers established in Limoux since 1860. She studied and built her career in Paris, spending nearly ten years at L’Oréal promoting French savoir-faire around the world.</p>
+          <p>But the pull of the family estate never really faded. In 1995, she returned to Limoux to join her father, Georges, and her uncle, Roger: a return, quite literally, to her vines.</p>
         </div>
       </div>
     </section>
 
-    <section id="ch4" class="chapitre vins">
+    <section class="citation" aria-label="Quote">
       <div class="conteneur">
-        <p class="surtitre">Chapter 04 · The wines</p>
-        <h2>Four sparkling wines, one signature.</h2>
-        <p class="methode">Elegant, fresh and complex: four sparkling wines that carry Françoise’s signature, from vine to glass. Each bottle is made using the traditional method: hand harvesting, gentle pressing, a first fermentation in tank at low temperature, a second fermentation in the bottle, then extended aging on the lees that refines the bubble and reveals the terroir.</p>
+        <blockquote>
+          <p>“Both feet firmly planted in our land, head in the stars.”</p>
+          <cite>Françoise Antech Gazeau</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="ch4" class="chapitre">
+      <div class="conteneur">
+        <div class="entete-centre">
+          <p class="surtitre">Chapter 04 · The wines</p>
+          <h2>Four sparkling wines, one signature.</h2>
+          <p class="chapeau">Elegant, fresh and complex: four sparkling wines that carry Françoise’s signature, from vine to glass.</p>
+          <p class="methode">Each bottle is made using the traditional method: hand harvesting, gentle pressing, a first fermentation in tank at low temperature, a second fermentation in the bottle, then extended aging on the lees that refines the bubble and reveals the terroir.</p>
+        </div>
         <div class="gamme">
           <article class="vin vedette" id="vedette">
             <img src="../assets/img/cremant-blanc.webp" width="352" height="1219" loading="lazy" alt="Bottle of Cuvée Françoise Crémant de Limoux Blanc">
@@ -153,25 +173,27 @@
       </div>
     </section>
 
-    <section id="ch5" class="chapitre">
+    <section id="ch5" class="chapitre engagements">
       <div class="conteneur">
-        <p class="surtitre">Chapter 05 · Commitments</p>
-        <h2>Small decisions, taken consistently.</h2>
+        <div class="entete-centre">
+          <p class="surtitre">Chapter 05 · Commitments</p>
+          <h2>Small decisions, taken consistently.</h2>
+        </div>
         <div class="trois">
           <div>
             <img src="../assets/img/engagement.webp" width="560" height="420" loading="lazy" alt="Françoise Antech Gazeau speaking at an event">
             <h3>Beyond the vineyard</h3>
-            <p class="doux">Françoise’s commitment reaches beyond the winery doors. For the past fifteen years, she has sponsored the Limoux Brass Festival. She is also a co-founder of Vinifilles, an association of women winegrowers from the Languedoc working to make more room for women in the world of wine.</p>
+            <p>Françoise’s commitment reaches beyond the winery doors. For the past fifteen years, she has sponsored the Limoux Brass Festival. She is also a co-founder of Vinifilles, an association of women winegrowers from the Languedoc working to make more room for women in the world of wine.</p>
           </div>
           <div>
-            <div class="encart-bio"><b>Bio</b><span class="doux">since 2020, after 30 years of sustainable viticulture</span></div>
+            <div class="encart-bio"><b>Bio</b><span>since 2020, after 30 years of sustainable viticulture</span></div>
             <h3>A responsible approach to farming</h3>
-            <p class="doux">Lighter glass, bio-sourced paper, full waste recycling, better insulation for the winery, and profit-sharing extended to all employees since 2022: a project where value is shared.</p>
+            <p>Lighter glass, bio-sourced paper, full waste recycling, better insulation for the winery, and profit-sharing extended to all employees since 2022: a project where value is shared.</p>
           </div>
           <div>
             <img src="../assets/img/etiquette.webp" width="1200" height="746" loading="lazy" alt="Cuvée Françoise Crémant de Limoux label illustrated with flowers and a pheasant">
             <h3>A label with character</h3>
-            <p class="doux">Cuvée Françoise’s bold, colorful labels are the work of Montpellier-based designer Nicolas Martin: a deliberate choice, breaking with the conventional codes of sparkling wine to reflect Françoise’s personality, joyful, passionate and radiant.</p>
+            <p>Cuvée Françoise’s bold, colorful labels are the work of Montpellier-based designer Nicolas Martin: a deliberate choice, breaking with the conventional codes of sparkling wine to reflect Françoise’s personality, joyful, passionate and radiant.</p>
           </div>
         </div>
       </div>
@@ -179,8 +201,9 @@
 
     <section id="contact" class="chapitre contact">
       <div class="conteneur">
+        <p class="surtitre">Find us</p>
         <h2>Find Cuvée Françoise near you!</h2>
-        <p class="doux">We love sharing our wines and would be delighted to help you find Cuvée Françoise near you.</p>
+        <p class="chapeau">We love sharing our wines and would be delighted to help you find Cuvée Françoise near you.</p>
         <form class="formulaire" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="de623760-c7ee-457d-a350-2dc487253a0c">
           <input type="hidden" name="subject" value="New message from cuveefrancoise.com (EN)">
@@ -197,6 +220,7 @@
 
   <footer class="pied">
     <div class="conteneur">
+      <img src="../assets/img/logo-clair.png" width="1000" height="249" alt="" loading="lazy">
       <p>The Antech Gazeau family · Limoux, France</p>
       <p>&copy; <span id="annee">2026</span> Cuvée Françoise</p>
       <p class="avertissement">Alcohol abuse is dangerous for your health. Please drink responsibly.</p>

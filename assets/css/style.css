@@ -1,142 +1,190 @@
-/* Cuvée Françoise : feuille de style unique du site (version « Récit immersif ») */
+/* Cuvée Françoise : feuille de style unique du site.
+   Inspirée de l'étiquette : cartouche blanc, doré, fond sable, illustration florale. */
 
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&family=Work+Sans:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@400;500;600&display=swap");
 
 :root {
-  --nuit: #1d1c1a;         /* fond principal */
-  --nuit-2: #26241f;       /* champs de formulaire */
-  --trait: #3a3732;        /* séparateurs sur fond sombre */
-  --creme: #f4f1e6;        /* texte clair, fond des vins */
-  --texte-doux: #d6d0c0;   /* paragraphes sur fond sombre */
-  --sable: #bfb68b;        /* couleur des étiquettes */
-  --or: #dfaa44;           /* doré du logo */
-  --or-fonce: #a8741e;     /* doré lisible sur fond clair */
-  --encre: #2f2a24;        /* texte sur fond clair */
-  --titre: "Montserrat", "Codec Pro", -apple-system, "Segoe UI", sans-serif; /* proche de Codec Pro, police des étiquettes */
-  --sans: "Work Sans", -apple-system, "Segoe UI", sans-serif;
-  --largeur: 1280px;
+  --creme: #f6f3ea;        /* fond principal */
+  --blanc: #ffffff;
+  --sable: #bfb68b;        /* fond des étiquettes */
+  --sable-clair: #e9e4d2;
+  --nuit: #1d1c1a;         /* fonds sombres, titres */
+  --encre: #2b2620;        /* texte courant */
+  --gris: #5c554b;         /* texte secondaire (contraste AA sur crème) */
+  --or: #b9995c;           /* doré de l'étiquette */
+  --or-fonce: #8a6a2c;     /* doré lisible pour les petits textes */
+  --or-clair: #dfbf7f;     /* doré lisible sur fond sombre */
+  --titre: "Montserrat", "Codec Pro", -apple-system, "Segoe UI", sans-serif; /* proche de Codec Pro */
+  --texte: "Work Sans", -apple-system, "Segoe UI", sans-serif;
+  --largeur: 1200px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.7; color: var(--creme); background: var(--nuit); }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; font-family: var(--texte); font-size: 18px; line-height: 1.75; color: var(--encre); background: var(--creme); }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-a:hover { color: var(--or); }
-h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
-h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
-h3 { font-size: 1.35rem; }
-p { margin: 0 0 1em; }
-
+h1, h2, h3 { font-family: var(--titre); color: var(--nuit); margin: 0 0 .6em; line-height: 1.15; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 600; letter-spacing: -.01em; }
+h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+p { margin: 0 0 1.1em; }
 .conteneur { width: min(100% - 4rem, var(--largeur)); margin-inline: auto; }
-.surtitre { font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; color: var(--or); margin: 0 0 .7rem; }
-.doux { color: var(--texte-doux); }
 .lien-evitement { position: absolute; left: -999px; }
-.lien-evitement:focus { left: 1rem; top: 1rem; background: #fff; color: #000; padding: .5rem 1rem; z-index: 99; }
+.lien-evitement:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 99; }
 
-/* Ouverture */
-.ouverture { position: relative; min-height: min(92vh, 820px); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
-.ouverture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
-.ouverture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,28,26,.75) 0%, rgba(29,28,26,.05) 28%, rgba(29,28,26,.2) 55%, rgba(29,28,26,.94) 100%); }
-.barre { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding: 1.4rem 0; }
+/* Petit titre au-dessus des grands : « — CHAPITRE 01 — » comme « — CUVÉE — » sur l'étiquette */
+.surtitre { display: inline-flex; align-items: center; gap: .8rem; font-family: var(--titre); font-size: .8rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--or-fonce); margin: 0 0 1rem; }
+.surtitre::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; }
+.chapeau { font-size: 1.3rem; line-height: 1.6; color: var(--nuit); }
+.texte { max-width: 38rem; }
+
+/* ---------- Ouverture ---------- */
+.ouverture-photo { position: relative; min-height: min(86vh, 780px); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--nuit); }
+.ouverture-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; }
+.barre { background: var(--blanc); padding: 1.1rem 0; }
 .barre .conteneur { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.marque img { height: 52px; width: auto; }
-.langues { font-size: .85rem; color: #fff; }
-.langues a { text-decoration: none; padding: .2rem .3rem; }
+.marque img { height: 50px; width: auto; }
+.langues { font-family: var(--titre); font-size: .8rem; font-weight: 600; letter-spacing: .15em; color: var(--nuit); }
+.langues a { text-decoration: none; padding: .3rem .4rem; }
 .langues a[aria-current="true"] { border-bottom: 2px solid var(--or); }
-.ouverture-contenu { position: relative; z-index: 2; padding-bottom: 3.5rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2.5rem; }
-.ouverture-texte { flex: 1 1 520px; }
-.ouverture h1 { font-weight: 700; font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: 1; color: #fff; margin-bottom: 1.4rem; }
-.ouverture .surtitre { letter-spacing: .2em; }
-.ouverture-texte p { font-size: 1.2rem; max-width: 34rem; color: #ece6d6; margin: 0; }
+.ouverture-contenu { position: relative; z-index: 2; padding-bottom: 3rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
 
-/* Mise en avant du Crémant Blanc */
-.a-la-une { flex: 0 1 380px; display: flex; gap: 1.2rem; align-items: center; background: var(--creme); color: var(--encre); border-radius: 6px; padding: 1.2rem 1.4rem 1.2rem 1rem; text-decoration: none; transition: transform .2s; }
-.a-la-une:hover { color: var(--encre); transform: translateY(-3px); }
-.a-la-une img { height: 190px; width: auto; mix-blend-mode: multiply; }
-.a-la-une .surtitre { color: var(--or-fonce); margin-bottom: .3rem; }
-.a-la-une strong { display: block; font-family: var(--titre); font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
-.a-la-une span { display: block; font-size: .9rem; margin-top: .3rem; }
-.a-la-une .fleche { margin-top: .8rem; font-weight: 600; color: var(--or-fonce); }
+/* Le cartouche blanc, comme sur l'étiquette, avec la bande dorée à droite */
+.cartouche { flex: 0 1 600px; display: flex; background: var(--blanc); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.cartouche-corps { padding: 2.4rem 2.6rem 2.2rem; }
+.cartouche-bande { width: 2.4rem; flex: none; background: var(--or); }
+.cartouche h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; margin-bottom: 1rem; }
+.cartouche p:last-child { margin: 0; font-size: 1.1rem; color: var(--gris); }
 
-/* Navigation des chapitres */
-.chapitres { position: sticky; top: 0; z-index: 10; background: rgba(29,28,26,.96); border-bottom: 1px solid var(--trait); }
-.chapitres .conteneur { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; padding: .9rem 0; font-size: .9rem; }
-.chapitres a { text-decoration: none; }
-.chapitres b { color: var(--or); font-weight: 500; margin-right: .3rem; }
-.chapitres .nous-trouver { margin-left: auto; color: var(--or); font-weight: 600; }
+/* Encart Crémant Blanc */
+.a-la-une { flex: 0 1 360px; display: flex; gap: 1.2rem; align-items: center; background: var(--creme); padding: 1.2rem 1.6rem 1.2rem 1rem; text-decoration: none; box-shadow: 0 20px 50px rgba(0,0,0,.25); transition: transform .2s; }
+.a-la-une:hover { transform: translateY(-4px); }
+.a-la-une img { height: 180px; width: auto; mix-blend-mode: multiply; }
+.a-la-une .surtitre { margin-bottom: .4rem; font-size: .7rem; }
+.a-la-une strong { display: block; font-family: var(--titre); font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--nuit); }
+.a-la-une span { display: block; font-size: .92rem; color: var(--gris); margin-top: .35rem; line-height: 1.5; }
+.a-la-une .fleche { margin-top: .8rem; font-family: var(--titre); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--or-fonce); }
 
-/* Chapitres */
+/* ---------- Navigation des chapitres ---------- */
+.chapitres { position: sticky; top: 0; z-index: 10; background: var(--blanc); border-bottom: 1px solid var(--sable-clair); }
+.chapitres .conteneur { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 2rem; padding: 1rem 0; font-family: var(--titre); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.chapitres a { text-decoration: none; color: var(--nuit); }
+.chapitres a:hover { color: var(--or-fonce); }
+.chapitres b { color: var(--or); margin-right: .4rem; }
+.chapitres .nous-trouver { margin-left: auto; background: var(--nuit); color: #fff; padding: .6rem 1.1rem; }
+.chapitres .nous-trouver:hover { background: var(--or-fonce); color: #fff; }
+
+/* ---------- Chapitres ---------- */
 .chapitre { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
-.duo { display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
-.duo > div { flex: 1 1 440px; min-width: 0; }
-.duo > img { flex: 1 1 400px; min-width: 0; width: 100%; object-fit: cover; border-radius: 4px; }
-.duo.inverse { flex-wrap: wrap-reverse; }
-.img-haute { height: 560px; }
-.img-moyenne { height: 460px; }
-.duo > .img-portrait { height: 600px; flex-basis: 380px; }
-.annee { font-family: var(--titre); font-weight: 300; font-size: clamp(4rem, 9vw, 6.5rem); line-height: .9; letter-spacing: -.02em; color: var(--or); margin: 0 0 .2rem; }
-.clair { background: var(--sable); color: var(--nuit); }
-.clair .surtitre { color: var(--nuit); }
-.clair dl { margin: 0; display: grid; gap: 1rem; }
-.clair dt { font-family: var(--titre); font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-.clair dd { margin: 0; }
-blockquote { margin: 1.5rem 0 0; font-family: var(--titre); font-weight: 300; font-style: italic; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.35; color: #fff; }
-blockquote cite { display: block; margin-top: .6rem; font-family: var(--sans); font-style: normal; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--or); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.duo img { width: 100%; height: 100%; max-height: 620px; object-fit: cover; }
+.annee { font-family: var(--titre); font-weight: 300; font-size: clamp(4rem, 9vw, 6.5rem); line-height: 1; letter-spacing: -.03em; color: var(--or); margin: 0 0 .4rem; }
 
-/* Les vins */
-.vins { background: var(--creme); color: var(--encre); }
-.vins .surtitre { color: var(--or-fonce); }
-.methode { max-width: 48rem; color: #5a5349; }
-.gamme { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-.vin { display: flex; flex-direction: column; gap: 1.2rem; text-align: center; background: #fff; border-radius: 6px; padding: 1.8rem 1.5rem; }
-.vin img { height: 300px; width: auto; margin: 0 auto; mix-blend-mode: multiply; }
-.vin .surtitre { color: var(--or-fonce); letter-spacing: .14em; margin-bottom: .2rem; }
-.vin h3 { font-size: 1.6rem; margin-bottom: .4rem; }
-.fiche { font-size: .85rem; color: #6b6458; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: .5rem 0; }
-.accord { font-size: .93rem; margin: 0; }
-.accord strong { color: var(--or-fonce); font-weight: 600; }
-.vin.vedette { grid-column: 1 / -1; display: grid; grid-template-columns: 30% 1fr; align-items: center; text-align: left; border: 2px solid var(--or-fonce); padding: 2rem; }
-.vin.vedette img { height: 400px; }
-.badge { display: inline-block; background: var(--or-fonce); color: #fff; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; padding: .3rem .7rem; border-radius: 999px; margin-bottom: .8rem; }
+/* Encadré type étiquette (fond blanc, bande dorée) */
+.encadre { display: flex; background: var(--blanc); margin-top: 2rem; }
+.encadre > div { padding: 1.6rem 1.8rem; }
+.encadre > div p:last-child { margin: 0; }
+.encadre::after { content: ""; width: .6rem; flex: none; background: var(--or); }
 
-/* Engagements */
-.trois { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 2.5rem; margin-top: 2.5rem; }
-.trois img, .encart-bio { width: 100%; height: 260px; object-fit: cover; border-radius: 4px; }
-.encart-bio { border: 1px solid var(--trait); display: flex; flex-direction: column; justify-content: center; padding: 1.8rem; }
-.encart-bio b { font-family: var(--titre); font-size: 4.2rem; line-height: 1; font-weight: 300; color: var(--or); }
-.trois h3 { margin: 1.1rem 0 .5rem; }
-.trois p { font-size: 1rem; }
+/* Famille */
+.famille { background: var(--sable); }
+.famille .surtitre { color: var(--nuit); }
+.entete-centre { text-align: center; max-width: 46rem; margin: 0 auto 3rem; }
+.entete-centre .chapeau { color: var(--nuit); }
+.famille-photo { width: 100%; height: clamp(280px, 40vw, 520px); object-fit: cover; object-position: center 30%; }
+.etapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: -4rem; position: relative; padding: 0 2rem; }
+.etape { background: var(--blanc); padding: 2rem 1.8rem; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+.etape .num { font-family: var(--titre); font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--or); display: block; margin-bottom: .8rem; }
+.etape p { font-size: 1rem; line-height: 1.7; margin: 0; color: var(--encre); }
 
-/* Contact */
-.contact { border-top: 1px solid var(--trait); text-align: center; }
-.formulaire { max-width: 42rem; margin: 2.2rem auto 0; display: grid; gap: 1rem; text-align: left; }
-.formulaire label { font-weight: 500; font-size: .9rem; display: block; margin-bottom: .3rem; }
-.formulaire input, .formulaire textarea { width: 100%; font: inherit; padding: .8rem 1rem; border: 1px solid #4a463f; border-radius: 6px; background: var(--nuit-2); color: var(--creme); }
-.formulaire input:focus, .formulaire textarea:focus { outline: 2px solid var(--or); border-color: var(--or); }
+/* Françoise */
+.portrait { background: var(--blanc); }
+.portrait .duo { grid-template-columns: 5fr 7fr; }
+
+/* Bandeau citation sur l'illustration de l'étiquette */
+.citation { position: relative; padding: clamp(5rem, 10vw, 8rem) 0; background: var(--sable) url("../img/motif.webp") center 40% / cover no-repeat; }
+.citation blockquote { position: relative; margin: 0 auto; max-width: 44rem; background: var(--blanc); padding: 2.6rem 3rem; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.2); }
+.citation p { font-family: var(--titre); font-weight: 500; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.35; color: var(--nuit); margin: 0 0 1rem; }
+.citation cite { font-family: var(--titre); font-style: normal; font-size: .78rem; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--or-fonce); }
+
+/* ---------- Les vins ---------- */
+.methode { max-width: 46rem; margin: 0 auto; color: var(--gris); font-size: 1.05rem; }
+.gamme { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.vin { display: flex; flex-direction: column; gap: 1rem; text-align: center; background: var(--blanc); padding: 2rem 1.6rem; }
+.vin img { height: 300px; width: auto; margin: 0 auto .5rem; mix-blend-mode: multiply; }
+.vin .surtitre { justify-content: center; font-size: .7rem; letter-spacing: .18em; margin: 0; }
+.vin .surtitre::before { display: none; }
+.vin h3 { font-size: 1.5rem; letter-spacing: 0; text-transform: none; font-weight: 600; margin: 0; }
+.fiche { font-size: .85rem; color: var(--gris); border-top: 1px solid var(--sable-clair); border-bottom: 1px solid var(--sable-clair); padding: .6rem 0; margin: 0; }
+.vin p { font-size: 1rem; line-height: 1.65; margin: 0; }
+.accord strong { color: var(--or-fonce); }
+.vin.vedette { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 3fr; align-items: center; text-align: left; padding: 2.8rem; gap: 2.5rem; position: relative; }
+.vin.vedette::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: .8rem; background: var(--or); }
+.vin.vedette img { height: 420px; }
+.vin.vedette .surtitre { justify-content: flex-start; }
+.vin.vedette h3 { font-size: 2.2rem; }
+.vin.vedette p { font-size: 1.1rem; }
+.vin.vedette > div { display: flex; flex-direction: column; gap: 1rem; }
+.badge { align-self: flex-start; background: var(--nuit); color: #fff; font-family: var(--titre); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; padding: .4rem .8rem; }
+
+/* ---------- Engagements ---------- */
+.engagements { background: var(--blanc); }
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 3rem; }
+.trois img, .encart-bio { width: 100%; height: 240px; object-fit: cover; }
+.encart-bio { background: var(--sable); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1.5rem; }
+.encart-bio b { font-family: var(--titre); font-size: 4rem; line-height: 1; font-weight: 300; color: var(--nuit); }
+.encart-bio span { font-size: .95rem; color: var(--nuit); margin-top: .4rem; }
+.trois h3 { margin: 1.4rem 0 .6rem; }
+.trois p { font-size: 1rem; line-height: 1.7; color: var(--encre); }
+
+/* ---------- Contact ---------- */
+.contact { background: var(--nuit); color: #ece6d6; text-align: center; }
+.contact h2 { color: #fff; }
+.contact .surtitre { color: var(--or-clair); }
+.contact .chapeau { color: #ece6d6; max-width: 36rem; margin-inline: auto; }
+.formulaire { max-width: 40rem; margin: 2.5rem auto 0; display: grid; gap: 1.1rem; text-align: left; }
+.formulaire label { font-family: var(--titre); font-weight: 600; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; display: block; margin-bottom: .4rem; color: #fff; }
+.formulaire input, .formulaire textarea { width: 100%; font: inherit; font-size: 1rem; padding: .9rem 1rem; border: 1px solid #55504a; background: #2a2824; color: #fff; }
+.formulaire input:focus, .formulaire textarea:focus { outline: 2px solid var(--or-clair); border-color: var(--or-clair); }
 .formulaire textarea { min-height: 9rem; resize: vertical; }
-.formulaire button { justify-self: center; font: inherit; font-weight: 600; cursor: pointer; padding: .9rem 2.4rem; border: 0; border-radius: 999px; background: var(--or); color: var(--nuit); }
-.formulaire button:hover { background: #f0c26a; }
+.formulaire button { justify-self: center; font-family: var(--titre); font-size: .85rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; padding: 1rem 2.6rem; border: 0; background: var(--or); color: var(--nuit); }
+.formulaire button:hover { background: var(--or-clair); }
 .piege { display: none; }
 .formulaire-etat { min-height: 1.5em; text-align: center; font-weight: 500; }
 
-/* Pied de page */
-.pied { border-top: 1px solid var(--trait); padding: 2.5rem 0; text-align: center; font-size: .88rem; color: #a9a293; }
+/* ---------- Pied de page ---------- */
+.pied { background: var(--nuit); border-top: 1px solid #34312c; padding: 2.5rem 0; text-align: center; font-size: .9rem; color: #b5ae9f; }
+.pied img { width: 180px; margin: 0 auto 1rem; }
 .pied p { margin: .3rem 0; }
-.pied .avertissement { color: var(--creme); font-weight: 500; margin-top: .8rem; }
+.pied .avertissement { color: #fff; font-weight: 500; margin-top: .9rem; }
 
+/* ---------- Tablette et mobile ---------- */
 @media (max-width: 960px) {
-  .gamme { grid-template-columns: 1fr; }
-  .vin { display: grid; grid-template-columns: 34% 1fr; align-items: center; text-align: left; }
+  .duo, .portrait .duo { grid-template-columns: 1fr; }
+  .duo img { max-height: 460px; }
+  .etapes { grid-template-columns: 1fr; margin-top: 1.5rem; padding: 0; }
+  .gamme, .trois { grid-template-columns: 1fr; }
+  .vin { display: grid; grid-template-columns: 30% 1fr; align-items: center; text-align: left; }
+  .vin .surtitre { justify-content: flex-start; }
+  .vin.vedette { grid-template-columns: 30% 1fr; padding: 2rem; }
+  .vin.vedette img { height: 320px; }
   .chapitres .nous-trouver { margin-left: 0; }
-  .a-la-une { flex-basis: 100%; }
 }
-@media (max-width: 560px) {
+@media (max-width: 600px) {
+  body { font-size: 17px; }
   .conteneur { width: min(100% - 2.5rem, var(--largeur)); }
+  .ouverture-photo { min-height: 0; padding-top: 340px; }
+  .ouverture-photo > img { height: 400px; object-position: 62% 30%; }
+  .ouverture-contenu { padding-bottom: 1.5rem; }
+  .cartouche-corps { padding: 1.8rem 1.6rem; }
+  .cartouche-bande { width: 1.2rem; }
+  .a-la-une { flex-basis: 100%; }
+  .chapitres .conteneur { gap: .2rem 1.1rem; font-size: .68rem; }
+  .chapitres .nous-trouver { padding: .4rem .8rem; }
   .vin, .vin.vedette { grid-template-columns: 1fr; text-align: center; }
-  .img-haute, .img-moyenne, .duo > .img-portrait { height: 380px; }
+  .vin .surtitre, .vin.vedette .surtitre { justify-content: center; }
+  .badge { align-self: center; }
   .vin img, .vin.vedette img { height: 260px; }
-  .chapitres .conteneur { font-size: .82rem; gap: .3rem 1rem; }
-  .a-la-une img { height: 150px; }
+  .citation blockquote { padding: 2rem 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .a-la-une { transition: none; } }

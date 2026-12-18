@@ -1,0 +1,147 @@
+/* Cuvée Françoise : feuille de style unique du site vitrine */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --encre: #2f2a24;        /* texte principal */
+  --nuit: #1d1c1a;         /* fonds sombres */
+  --sable: #bfb68b;        /* fond des étiquettes */
+  --sable-clair: #f4f1e6;  /* fonds de sections */
+  --or: #dfaa44;           /* doré du logo */
+  --or-fonce: #a8741e;
+  --gris: #676767;
+  --blanc: #ffffff;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Work Sans", -apple-system, "Segoe UI", sans-serif;
+  --largeur: 1180px;
+  --rayon: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--encre);
+  background: var(--blanc);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0 0 .5em; }
+h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+h3 { font-size: 1.7rem; }
+p { margin: 0 0 1.1em; }
+
+.conteneur { width: min(100% - 2.5rem, var(--largeur)); margin-inline: auto; }
+.surtitre {
+  font-size: .78rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--or-fonce); font-weight: 600; margin-bottom: .6rem;
+}
+.intro { font-size: 1.15rem; color: var(--gris); max-width: 46rem; }
+.centre { text-align: center; }
+.centre .intro { margin-inline: auto; }
+
+.lien-evitement { position: absolute; left: -999px; }
+.lien-evitement:focus { left: 1rem; top: 1rem; background: var(--blanc); padding: .5rem 1rem; z-index: 99; }
+
+/* En-tête */
+.entete { padding: 1.6rem 0 1rem; text-align: center; }
+.entete .logo { width: min(340px, 75vw); margin: 0 auto; }
+.langues { margin-top: 1rem; font-size: .85rem; font-weight: 500; }
+.langues a { text-decoration: none; padding: .2rem .4rem; }
+.langues a[aria-current="true"] { font-weight: 600; border-bottom: 2px solid var(--or); }
+
+/* Bandeau d'accueil */
+.bandeau { padding: 0 1.25rem; }
+.bandeau-image {
+  position: relative; max-width: 1400px; margin: 0 auto; border-radius: var(--rayon);
+  overflow: hidden; min-height: min(78vh, 680px); display: flex; align-items: flex-end;
+  background: var(--nuit) url("../img/vendanges.webp") center / cover no-repeat;
+}
+.bandeau-image::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.6) 100%);
+}
+.bandeau-texte { position: relative; z-index: 1; padding: clamp(1.5rem, 5vw, 4rem); color: var(--blanc); }
+.bandeau-texte h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); margin-bottom: 1.4rem; }
+.boutons { display: flex; flex-wrap: wrap; gap: .8rem; }
+.bouton {
+  display: inline-block; padding: .85rem 1.6rem; border-radius: 999px; text-decoration: none;
+  font-weight: 500; font-size: .95rem; transition: background .2s, color .2s;
+  border: 1.5px solid var(--blanc); color: var(--blanc);
+}
+.bouton:hover { background: var(--blanc); color: var(--encre); }
+.bouton.plein { background: var(--blanc); color: var(--encre); }
+.bouton.plein:hover { background: var(--or); border-color: var(--or); }
+
+/* Sections */
+section { padding: clamp(4rem, 9vw, 7rem) 0; }
+.hommage { max-width: 50rem; margin: 0 auto; text-align: center; font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.5; }
+
+.famille { background: var(--sable-clair); }
+.deux-colonnes { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; grid-template-columns: 1fr 1fr; }
+.deux-colonnes img { border-radius: var(--rayon); }
+.etapes h3 { margin-top: 1.4rem; color: var(--or-fonce); }
+
+/* Vins */
+.methode { max-width: 50rem; margin: 1.5rem auto 3.5rem; color: var(--gris); }
+.vins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.vin {
+  display: grid; grid-template-columns: 42% 1fr; gap: 1.5rem; align-items: center;
+  background: var(--blanc); border: 1px solid #e8e3d3; border-radius: var(--rayon); padding: 1.5rem;
+}
+.vin-visuel { height: 340px; display: flex; align-items: center; justify-content: center; }
+.vin-visuel img { height: 100%; width: auto; object-fit: contain; }
+.vin .appellation { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--or-fonce); font-weight: 600; margin-bottom: .2rem; }
+.vin h3 { font-style: italic; font-size: 1.9rem; }
+.vin .fiche { font-size: .82rem; color: var(--gris); border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: .5rem 0; }
+.vin .accord { font-size: .92rem; }
+.vin .accord strong { color: var(--or-fonce); font-weight: 600; }
+
+/* Histoire */
+.histoire { background: var(--sable-clair); }
+.recits { display: grid; gap: clamp(3rem, 6vw, 5rem); margin-top: 3.5rem; }
+.recit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.recit:nth-child(even) .recit-image { order: 2; }
+.recit-image img { border-radius: var(--rayon); width: 100%; max-height: 620px; object-fit: cover; }
+.recit h3 { font-size: 2rem; }
+.recit.sans-image { grid-template-columns: 1fr; max-width: 46rem; margin-inline: auto; text-align: center; }
+
+.citation { background: var(--sable); text-align: center; }
+.citation blockquote { margin: 0 auto; max-width: 48rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.3; }
+.citation cite { display: block; margin-top: 1rem; font-family: var(--sans); font-style: normal; font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* Contact */
+.formulaire { max-width: 40rem; margin: 2.5rem auto 0; display: grid; gap: 1.1rem; text-align: left; }
+.formulaire label { font-weight: 500; font-size: .9rem; display: block; margin-bottom: .3rem; }
+.formulaire input, .formulaire textarea {
+  width: 100%; font: inherit; padding: .8rem 1rem; border: 1px solid #cfc8b3; border-radius: 10px; background: var(--blanc);
+}
+.formulaire input:focus, .formulaire textarea:focus { outline: 2px solid var(--or); border-color: var(--or); }
+.formulaire textarea { min-height: 9rem; resize: vertical; }
+.formulaire button {
+  justify-self: start; font: inherit; font-weight: 500; cursor: pointer; padding: .85rem 2rem;
+  border: 0; border-radius: 999px; background: var(--nuit); color: var(--blanc);
+}
+.formulaire button:hover { background: var(--or-fonce); }
+.piege { display: none; }
+.formulaire-etat { min-height: 1.5em; font-weight: 500; }
+
+/* Pied de page */
+.pied { background: var(--sable-clair); color: var(--gris); border-top: 1px solid #e8e3d3; padding: 3rem 0; text-align: center; font-size: .85rem; }
+.pied img { width: 200px; margin: 0 auto 1.2rem; }
+.pied p { margin: .3rem 0; }
+.pied .avertissement { margin-top: 1rem; font-weight: 500; color: var(--encre); }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .deux-colonnes, .recit, .vins { grid-template-columns: 1fr; }
+  .recit:nth-child(even) .recit-image { order: 0; }
+}
+@media (max-width: 520px) {
+  .vin { grid-template-columns: 1fr; text-align: center; }
+  .vin-visuel { height: 280px; }
+  .bandeau-image { background-position: 68% center; }
+}

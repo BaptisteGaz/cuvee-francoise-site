@@ -22,7 +22,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 body { margin: 0; font-family: var(--texte); font-size: 18px; line-height: 1.75; color: var(--encre); background: var(--creme); }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--titre); color: var(--nuit); margin: 0 0 .6em; line-height: 1.15; }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 600; letter-spacing: -.01em; }

@@ -24,12 +24,9 @@ Penser à demander la même modification dans `en/index.html` pour la version an
 
 Aperçu local : `python3 -m http.server 8000` dans ce dossier, puis ouvrir http://localhost:8000.
 
-## Formulaire de contact (à faire une fois)
+## Formulaire de contact
 
-Le formulaire utilise Web3Forms (gratuit, 250 messages/mois, adresse email jamais visible dans le code) :
-1. Aller sur https://web3forms.com, saisir l'adresse email qui doit recevoir les messages.
-2. Copier la clé d'accès reçue par email.
-3. Remplacer `A_REMPLACER_PAR_LA_CLE_WEB3FORMS` dans `index.html` et `en/index.html`.
+Le formulaire utilise Web3Forms (gratuit, 250 messages/mois). Les messages arrivent sur l'adresse liée à la clé d'accès (champ caché `access_key` dans `index.html` et `en/index.html`). Cette clé est faite pour être visible dans le code : elle ne permet que d'envoyer des messages vers cette adresse. Pour changer d'adresse, créer une nouvelle clé sur https://web3forms.com et la remplacer dans les deux pages.
 
 ## Mise en ligne (GitHub Pages, gratuit)
 

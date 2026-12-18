@@ -13,7 +13,6 @@ Site statique (HTML + CSS, aucun CMS), recréé à partir de cuveefrancoise.com 
 | `assets/css/style.css` | Toute la mise en forme (couleurs et polices en haut du fichier) |
 | `assets/js/formulaire.js` | Envoi du formulaire de contact |
 | `assets/img/` | Images optimisées (WebP), favicon, image de partage réseaux sociaux |
-| `CNAME` | Nom de domaine pour GitHub Pages |
 
 Les images d'origine en pleine résolution sont dans `../site-cuvee-francoise-sources/` (pas à mettre en ligne).
 
@@ -35,7 +34,7 @@ Le formulaire utilise Web3Forms (gratuit, 250 messages/mois, adresse email jamai
 ## Mise en ligne (GitHub Pages, gratuit)
 
 1. Créer un dépôt GitHub et y pousser le contenu de ce dossier.
-2. Dépôt > Settings > Pages : source = branche `main`, dossier `/` ; domaine personnalisé = `cuveefrancoise.com`.
+2. Dépôt > Settings > Pages : source = branche `main`, dossier `/`. Vérifier le site sur https://baptistegaz.github.io/cuvee-francoise-site/, puis seulement ensuite saisir le domaine personnalisé `cuveefrancoise.com`.
 3. Chez WordPress.com, Gérer > Domaines > cuveefrancoise.com > DNS records :
    - remplacer les enregistrements A par : `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `www` en CNAME vers `<utilisateur>.github.io`

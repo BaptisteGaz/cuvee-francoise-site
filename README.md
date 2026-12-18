@@ -21,7 +21,7 @@ Les images d'origine en pleine résolution sont dans `../site-cuvee-francoise-so
 - Titres : Montserrat (Google Fonts), la plus proche de Codec Pro, police des étiquettes. Texte courant : Work Sans.
 - Couleurs et polices réglées en haut de `assets/css/style.css`.
 - Ne jamais mentionner la Champagne dans les textes.
-- Le Crémant de Limoux Blanc est le vin mis en avant (encart de l'accueil et première fiche de la gamme).
+- Le Crémant de Limoux Blanc est le vin mis en avant (première fiche, en grand, dans la section des vins).
 
 ## Modifier le site avec Claude Code
 

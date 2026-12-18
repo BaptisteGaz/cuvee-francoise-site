@@ -12,9 +12,16 @@ Site statique (HTML + CSS, aucun CMS), recréé à partir de cuveefrancoise.com 
 | `404.html` | Page « introuvable » |
 | `assets/css/style.css` | Toute la mise en forme (couleurs et polices en haut du fichier) |
 | `assets/js/formulaire.js` | Envoi du formulaire de contact |
-| `assets/img/` | Images optimisées (WebP), favicon, image de partage réseaux sociaux |
+| `assets/img/` | Images optimisées (WebP), logos `logo-clair.png` (fond sombre) et `logo-sombre.png` (fond clair) tirés du fichier d'étiquette, favicon, image de partage |
 
 Les images d'origine en pleine résolution sont dans `../site-cuvee-francoise-sources/` (pas à mettre en ligne).
+
+## Charte
+
+- Titres : Montserrat (Google Fonts), la plus proche de Codec Pro, police des étiquettes. Texte courant : Work Sans.
+- Couleurs et polices réglées en haut de `assets/css/style.css`.
+- Ne jamais mentionner la Champagne dans les textes.
+- Le Crémant de Limoux Blanc est le vin mis en avant (encart de l'accueil et première fiche de la gamme).
 
 ## Modifier le site avec Claude Code
 
